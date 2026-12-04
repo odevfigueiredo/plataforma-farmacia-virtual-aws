@@ -1,9 +1,9 @@
 # Plataforma Farmácia Virtual na AWS
 
 ![AWS](https://img.shields.io/badge/AWS-Cloud-orange?logo=amazonaws&logoColor=white)
-![Status](https://img.shields.io/badge/status-estável-brightgreen)
+![Status](https://img.shields.io/badge/status-estudo%20de%20arquitetura-blue)
 
-Plataforma virtual de uma **farmácia fictícia** desenvolvida sobre a infraestrutura da **Amazon Web Services (AWS)**, com foco em boas práticas de arquitetura em nuvem, escalabilidade, segurança e alta disponibilidade.  
+Proposta de arquitetura para uma **farmácia fictícia** na **Amazon Web Services (AWS)**, com foco em boas práticas de arquitetura em nuvem, escalabilidade, segurança e alta disponibilidade.  
 Projeto voltado para fins **acadêmicos e de portfólio técnico**.
 
 ---
@@ -44,7 +44,7 @@ flowchart TB
 
     APP --- IAM
     APP --- COG
-    APP --- S3A
+    APP --- S3AS
 ```
 ## 🏗️ Arquitetura da Solução
 A plataforma é composta por três camadas principais:
@@ -111,3 +111,7 @@ _Este relatório documenta decisões de arquitetura e práticas de FinOps, servi
 - Métricas de CPU, memória e rede
 - Logs da aplicação
 - Alarmes configuráveis para incidentes
+
+## Escopo e validação
+
+Este repositório contém a proposta e o relatório de arquitetura, não uma aplicação ou implantação reproduzível. Funcionalidades e economias são hipóteses de projeto; não representam serviços provisionados ou custos medidos. A validação futura deve considerar rede, IAM, orçamento, infraestrutura como código e destruição dos recursos de laboratório.
