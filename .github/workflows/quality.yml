@@ -1,0 +1,27 @@
+name: Repository quality checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate architecture documents and diagram blocks
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in [Path('README.md'), Path('RELATÓRIO.md')]:
+              s = p.read_text(encoding='utf-8-sig')
+              assert s.strip() and s.count('```') % 2 == 0, p.name
+          assert 'flowchart' in Path('README.md').read_text(encoding='utf-8')
+          print('Architecture documentation structure checked; no cloud resources provisioned')
+          PY
