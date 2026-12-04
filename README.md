@@ -6,6 +6,8 @@
 Proposta de arquitetura para uma **farmácia fictícia** na **Amazon Web Services (AWS)**, com foco em boas práticas de arquitetura em nuvem, escalabilidade, segurança e alta disponibilidade.  
 Projeto voltado para fins **acadêmicos e de portfólio técnico**.
 
+[![Repository quality checks](https://github.com/odevfigueiredo/plataforma-farmacia-virtual-aws/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/odevfigueiredo/plataforma-farmacia-virtual-aws/actions/workflows/quality.yml)
+
 ---
 
 ## 📖 Visão Geral
