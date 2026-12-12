@@ -23,9 +23,11 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          for p in [Path('README.md'), Path('RELATÓRIO.md')]:
+          for p in [Path('README.md'), Path('README.en.md'), Path('docs/GUIA.md'), Path('RELATÓRIO.md')]:
               s = p.read_text(encoding='utf-8-sig')
               assert s.strip() and s.count('```') % 2 == 0, p.name
-          assert 'flowchart' in Path('README.md').read_text(encoding='utf-8')
+          assert 'docs/GUIA.md' in Path('README.md').read_text(encoding='utf-8')
+          guide = Path('docs/GUIA.md').read_text(encoding='utf-8')
+          assert '```mermaid\nflowchart' in guide
           print('Architecture documentation structure checked; no cloud resources provisioned')
           PY
